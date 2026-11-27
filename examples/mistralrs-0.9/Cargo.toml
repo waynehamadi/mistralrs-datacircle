@@ -1,0 +1,18 @@
+[package]
+name = "datacircle-mistralrs-0-9"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Its own project: mistral.rs's engine, which the crate itself never builds.
+[workspace]
+
+[dependencies]
+mistralrs-datacircle = { path = "../.." }
+mistralrs = { git = "https://github.com/EricLBuehler/mistral.rs", tag = "v0.9.5" }
+anyhow = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+debug = false

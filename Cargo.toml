@@ -1,0 +1,38 @@
+[package]
+name = "mistralrs-datacircle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Datacircle's open API as mistral.rs tools and tool callbacks: find the best GTM APIs, their plans, prices and providers. No key."
+license = "MIT"
+repository = "https://github.com/waynehamadi/mistralrs-datacircle"
+homepage = "https://datacircle.dev"
+readme = "README.md"
+keywords = ["mistralrs", "tools", "gtm", "api", "pricing"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = [".github", "examples"]
+
+[features]
+default = ["mistralrs-0-9", "rustls"]
+# The mistral.rs whose types the tools take: 0.9.5 from its git tag (the release its docs describe), or 0.8.1 from
+# crates.io (what `cargo add mistralrs` gives). One of the two.
+mistralrs-0-9 = ["dep:mcp09"]
+mistralrs-0-8 = ["dep:mcp08"]
+# The TLS of the calls to the API, as reqwest's own features name them.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+# mistral.rs's tool types (Tool, CalledFunction, ToolCallback) live in mistralrs-mcp, which mistralrs re-exports.
+mcp09 = { package = "mistralrs-mcp", git = "https://github.com/EricLBuehler/mistral.rs", tag = "v0.9.5", optional = true }
+mcp08 = { package = "mistralrs-mcp", version = "0.8.1", optional = true }
+anyhow = "1"
+reqwest = { version = "0.13", default-features = false, features = ["charset", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }

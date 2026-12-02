@@ -9,7 +9,7 @@ This Rust crate gives [mistral.rs](https://github.com/EricLBuehler/mistral.rs) m
 | `datacircle_list_apis` | Every GTM API on Datacircle, with the API's slug, number of plans, number of providers and best plan | `GET /apis` |
 | `datacircle_best_plans` | One API's plans, sorted by score out of 100, best first. Each plan comes with a rank and a price per 1,000 calls | `GET /apis/{slug}/best` |
 | `datacircle_search_plans` | Plans that match a provider or plan name, on all APIs or on one API. Sort by score, provider or price | `GET /plans` |
-| `datacircle_provider` | The APIs a provider sells, and the provider's rank on each API | `GET /providers/{slug}` |
+| `datacircle_provider` | The APIs a provider sells, the provider's rank on each API and its best plan there | `GET /providers/{slug}?plans=best` |
 
 ## Install
 
@@ -18,7 +18,7 @@ With mistral.rs 0.9.5, from its git tag (the release its docs describe):
 ```toml
 [dependencies]
 mistralrs = { git = "https://github.com/EricLBuehler/mistral.rs", tag = "v0.9.5" }
-mistralrs-datacircle = { git = "https://github.com/waynehamadi/mistralrs-datacircle", tag = "v0.1.0" }
+mistralrs-datacircle = { git = "https://github.com/waynehamadi/mistralrs-datacircle", tag = "v0.1.1" }
 ```
 
 Name mistral.rs by its tag `v0.9.5`, as above. With a `rev` or a `branch`, cargo builds a second copy of mistral.rs's tool types, and the tools don't fit it.
@@ -28,7 +28,7 @@ With mistral.rs 0.8.1 from crates.io (what `cargo add mistralrs` gives), turn on
 ```toml
 [dependencies]
 mistralrs = "0.8.1"
-mistralrs-datacircle = { git = "https://github.com/waynehamadi/mistralrs-datacircle", tag = "v0.1.0", default-features = false, features = ["mistralrs-0-8", "rustls"] }
+mistralrs-datacircle = { git = "https://github.com/waynehamadi/mistralrs-datacircle", tag = "v0.1.1", default-features = false, features = ["mistralrs-0-8", "rustls"] }
 ```
 
 With 0.8.1, give the tools to an agent or run the model's tool calls yourself, as shown below. A model's builder with tool callbacks needs mistral.rs 0.9. On 0.8.1, its engine sends each chat request back to itself without end, and its memory grows until the system stops it.

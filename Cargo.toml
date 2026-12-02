@@ -1,6 +1,6 @@
 [package]
 name = "mistralrs-datacircle"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Datacircle's open API as mistral.rs tools and tool callbacks: find the best GTM APIs, their plans, prices and providers. No key."
@@ -27,7 +27,8 @@ native-tls = ["reqwest/native-tls"]
 mcp09 = { package = "mistralrs-mcp", git = "https://github.com/EricLBuehler/mistral.rs", tag = "v0.9.5", optional = true }
 mcp08 = { package = "mistralrs-mcp", version = "0.8.1", optional = true }
 anyhow = "1"
-reqwest = { version = "0.13", default-features = false, features = ["charset", "http2", "system-proxy"] }
+# gzip: every reqwest client of the app asks for packed answers and unpacks them, as some pass 10 MB whole.
+reqwest = { version = "0.13", default-features = false, features = ["charset", "gzip", "http2", "system-proxy"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
@@ -36,3 +37,4 @@ unicode-normalization = "0.1"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }
+flate2 = "1"
